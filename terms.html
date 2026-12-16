@@ -140,8 +140,8 @@
             Please review these Terms of Service before using the SubDebt Manager application or associated website.
           </p>
           <div class="legal-meta">
-            <span class="doc-badge">Effective Date: October 2, 2026</span>
-            <span>Version 2.14.1</span>
+            <span class="doc-badge">Effective Date: December 17, 2026</span>
+            <span>Version 2.21.0</span>
           </div>
         </div>
       </section>
@@ -152,7 +152,7 @@
           <nav aria-label="Page sections">
             <a href="#acceptance">1. Acceptance of terms</a>
             <a href="#description">2. Description of the app</a>
-            <a href="#responsibility">3. Your responsibility</a>
+            <a href="#responsibility">3. Backups &amp; cloud sync</a>
             <a href="#cancellation">4. Cancellation links</a>
             <a href="#license">5. Open-source license</a>
             <a href="#warranties">6. Disclaimer of warranties</a>
@@ -172,7 +172,7 @@
           <section id="description">
             <h2>2. Description of the Application</h2>
             <p>
-              SubDebt Manager is an offline-first personal financial management utility designed to help individuals record recurring subscription payments, personal debts, credit ledgers, and day-to-day expenditures.
+              SubDebt Manager is an offline-first personal financial management and vault utility designed to help individuals record recurring subscription payments, personal debts, credit ledgers, bank passbook entries, day-to-day expenditures, and self-stored Card &amp; ID Vault entries.
             </p>
             <div class="doc-card highlight">
               <p>
@@ -182,14 +182,15 @@
           </section>
 
           <section id="responsibility">
-            <h2>3. User Responsibility &amp; Local Backups</h2>
+            <h2>3. User Responsibility, Vault Security &amp; Cloud Sync</h2>
             <p>
-              Because SubDebt Manager does not operate cloud servers or centralized backup mechanisms:
+              Because SubDebt Manager operates without developer-hosted user accounts or central password-recovery servers:
             </p>
             <ul>
-              <li>You are solely responsible for creating and safely storing regular backups of your financial records using the built-in JSON / CSV export features.</li>
-              <li>We are not liable for data loss arising from device damage, loss, theft, factory resets, operating system upgrades, or app uninstalls.</li>
-              <li>Enabling biometric lock (fingerprint / face unlock) is recommended to protect your records from unauthorized local physical access.</li>
+              <li>You are solely responsible for creating and safely maintaining backups using local JSON / CSV / PDF exports or optional user-connected cloud storage (such as your personal Google Drive App Folder, WebDAV, Dropbox, or OneDrive).</li>
+              <li>If you enable PBKDF2 + AES-256-GCM Master Password encryption for backups, you must keep your Master Password safe. Lost Master Passwords cannot be recovered by the developer.</li>
+              <li>We are not liable for data loss arising from device damage, theft, OS upgrades, app uninstalls, or deletion of files inside your third-party cloud drive.</li>
+              <li>Enabling biometric / PIN device lock and keeping your device OS updated is recommended to safeguard physical access to your records and Card &amp; ID Vault.</li>
             </ul>
           </section>
 
@@ -232,7 +233,7 @@
             </p>
             <div class="doc-card">
               <p><strong>Email:</strong> <a href="mailto:zer0k7lab@gmail.com">zer0k7lab@gmail.com</a></p>
-              <p><strong>Website:</strong> <a href="https://subdebt.saliknaik.me">subdebt.saliknaik.me</a></p>
+              <p><strong>Website:</strong> <a href="https://subdebt.zer0k7lab.tech">subdebt.zer0k7lab.tech</a></p>
             </div>
           </section>
         </article>

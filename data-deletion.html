@@ -140,8 +140,8 @@
             Instructions on how to view, export, and permanently delete your financial data and records in SubDebt Manager.
           </p>
           <div class="legal-meta">
-            <span class="doc-badge">Effective Date: October 2, 2026</span>
-            <span>Version 2.14.1</span>
+            <span class="doc-badge">Effective Date: December 17, 2026</span>
+            <span>Version 2.21.0</span>
           </div>
         </div>
       </section>
@@ -163,7 +163,7 @@
             <h2>1. Data Storage Architecture</h2>
             <div class="doc-card highlight">
               <p>
-                <strong>Zero Remote Retention:</strong> SubDebt Manager does not transmit or store your personal or financial data on external servers or databases. Because all records are stored exclusively within the sandboxed local storage of your Android device, you have immediate, unilateral control over the deletion of your data without needing to submit a support ticket.
+                <strong>Zero Developer Server Retention:</strong> SubDebt Manager does not store your personal or financial data on developer-owned servers. Local records reside exclusively inside your Android device's isolated storage. If you optionally link your own Google Drive (via the app-private <code>drive.appdata</code> folder) or another personal cloud provider, snapshots live only in your own drive and can be deleted or disconnected by you at any time.
               </p>
             </div>
           </section>
@@ -171,7 +171,7 @@
           <section id="delete">
             <h2>2. How to Permanently Delete Your Data</h2>
             <p>
-              You can delete your data using any of the three methods below:
+              You can delete your data using any of the four methods below:
             </p>
 
             <h3>Method 1: Direct In-App Reset (Recommended)</h3>
@@ -196,8 +196,15 @@
 
             <h3>Method 3: Uninstalling the Application</h3>
             <p>
-              Uninstalling SubDebt Manager triggers the Android operating system to remove the application's isolated sandboxed storage directory. Once uninstalled, all recorded financial data is destroyed and cannot be recovered unless you previously exported a JSON backup.
+              Uninstalling SubDebt Manager triggers the Android operating system to remove the application's isolated sandboxed storage directory and SecureStore keys. Once uninstalled, all local records are destroyed and cannot be recovered unless you previously exported a backup or synced a cloud snapshot.
             </p>
+
+            <h3>Method 4: Deleting Optional Google Drive / Cloud Backups</h3>
+            <ol>
+              <li>Open SubDebt Manager and go to <strong>Settings &gt; Cloud Backup</strong>.</li>
+              <li>Tap the trash icon beside any uploaded snapshot to permanently delete it from your Google Drive App Folder or cloud provider, or tap <strong>Disconnect</strong> to clear on-device OAuth tokens.</li>
+              <li>To revoke app permissions at the Google account level, visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">myaccount.google.com/permissions</a> and remove <strong>SubDebt</strong>.</li>
+            </ol>
           </section>
 
           <section id="scope">
@@ -206,6 +213,7 @@
               Executing any of the deletion methods above completely destroys:
             </p>
             <ul>
+              <li>All bank accounts, passbook histories, and Card &amp; ID Vault entries (including sealed keys and card photos).</li>
               <li>All recorded transaction histories and spending categorizations.</li>
               <li>All subscription entries, payment amounts, and billing cycle timers.</li>
               <li>All peer debt and loan records, due dates, and settlement logs.</li>
@@ -217,11 +225,12 @@
           <section id="retention">
             <h2>4. Data Retention Period</h2>
             <p>
-              Because data is not synchronized to remote cloud servers:
+              You remain in complete control of both local and self-hosted cloud retention:
             </p>
             <ul>
               <li><strong>Local Data:</strong> Retained on your device until you choose to delete it or uninstall the app.</li>
-              <li><strong>Server Data:</strong> 0 days. We do not store, retain, or process copies of your financial records on any external server at any time.</li>
+              <li><strong>Optional Cloud Snapshots:</strong> Retained in your private Google Drive App Data folder (or connected cloud provider) only until you delete the snapshots inside the app or disconnect and delete app data via Google Account settings.</li>
+              <li><strong>Developer Server Data:</strong> 0 days. We do not collect, retain, or process copies of your financial records on any developer server.</li>
             </ul>
           </section>
 
@@ -233,7 +242,7 @@
             <div class="doc-card">
               <p><strong>Developer:</strong> Salik Naik</p>
               <p><strong>Email:</strong> <a href="mailto:zer0k7lab@gmail.com">zer0k7lab@gmail.com</a></p>
-              <p><strong>Website:</strong> <a href="https://subdebt.saliknaik.me">subdebt.saliknaik.me</a></p>
+              <p><strong>Website:</strong> <a href="https://subdebt.zer0k7lab.tech">subdebt.zer0k7lab.tech</a></p>
             </div>
           </section>
         </article>

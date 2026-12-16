@@ -140,8 +140,8 @@
             SubDebt Manager is built on an absolute principle: your personal finances, debts, and subscriptions belong exclusively to you on your physical device.
           </p>
           <div class="legal-meta">
-            <span class="doc-badge">Effective Date: October 2, 2026</span>
-            <span>Version 2.14.1</span>
+            <span class="doc-badge">Effective Date: December 17, 2026</span>
+            <span>Version 2.21.0</span>
           </div>
         </div>
       </section>
@@ -153,7 +153,7 @@
             <a href="#summary">1. Executive Summary</a>
             <a href="#collection">2. Collection and storage</a>
             <a href="#permissions">3. Device permissions</a>
-            <a href="#third-parties">4. Third-party services</a>
+            <a href="#third-parties">4. Google Drive &amp; third-party services</a>
             <a href="#backup">5. Backup and deletion</a>
             <a href="#children">6. Children's privacy</a>
             <a href="#updates">7. Policy updates</a>
@@ -166,7 +166,7 @@
             <h2>1. Executive Summary</h2>
             <div class="doc-card highlight">
               <p>
-                <strong>SubDebt Manager operates 100% offline.</strong> We do not operate user accounts, cloud databases, tracking SDKs, analytics frameworks, advertising networks, or third-party behavioral telemetry. All data entered into the application remains solely on your device.
+                <strong>SubDebt Manager is 100% offline-first with zero developer servers.</strong> We do not operate user accounts, central cloud databases, ad networks, or third-party tracking SDKs. All financial, banking, and vault records remain on your device unless you explicitly connect your own cloud storage (such as your personal Google Drive private App Data folder) for encrypted self-managed backups.
               </p>
             </div>
           </section>
@@ -179,12 +179,14 @@
             <ul>
               <li>Recurring subscription details (service names, billing amounts, renewal cycles, renewal dates).</li>
               <li>Peer-to-peer debts and loans (borrower/lender names, principal amounts, interest notes, due dates).</li>
+              <li>Bank accounts, live balances, and passbook transfer/transaction entries.</li>
               <li>Daily income, expense, and transaction logs.</li>
+              <li>Optional Card &amp; ID Wallet entries (card labels, issuers, sensitive numbers/PINs sealed using hardware-backed Android Keystore via Expo SecureStore, custom fields, and optional front/back card photos).</li>
               <li>Receipt photo attachments captured via your camera or selected from your gallery.</li>
               <li>Custom categories, visual themes, and local currency preferences.</li>
             </ul>
             <p>
-              <strong>Storage Location:</strong> All recorded items are stored locally in the application's isolated sandboxed storage (Android AsyncStorage and secure local directories). This information is never transmitted to, inspected by, or stored on external servers owned by us or any third party.
+              <strong>Storage Location:</strong> All recorded items are stored locally in the application's isolated sandboxed storage (Android AsyncStorage/MMKV, Android Keystore via SecureStore for sensitive vault keys, and app-private directories). This information is never transmitted to or stored on servers owned by us.
             </p>
           </section>
 
@@ -229,16 +231,25 @@
           </section>
 
           <section id="third-parties">
-            <h2>4. Third-Party Services and External Links</h2>
+            <h2>4. Google Drive OAuth, Cloud Sync &amp; Third-Party Services</h2>
             <p>
-              SubDebt Manager does not bundle analytics trackers, advertising IDs (AAID), or social login SDKs. Interactions with third parties are limited to:
+              SubDebt Manager does not bundle analytics trackers or advertising IDs (AAID). Network access occurs strictly on explicit user actions:
             </p>
             <ul>
               <li>
-                <strong>Exchange Rate API (Optional):</strong> If you choose to convert currencies, the app may query public currency conversion rates via an API. This request transmits only the currency symbols (e.g. USD to EUR) and contains zero personal, financial, or device identifier data.
+                <strong>Optional Google Drive Cloud Backup (<code>drive.appdata</code>):</strong> If you choose to connect Google Drive under Cloud Backup, the app requests only your account email label and the restricted, app-private <code>https://www.googleapis.com/auth/drive.appdata</code> scope. Your backup snapshots are uploaded directly from your device to your own hidden Google Drive App Data folder (encrypted with PBKDF2 + AES-256-GCM when Master Password encryption is enabled). SubDebt Manager cannot read, list, or access any other files or folders in your Google Drive, and OAuth tokens are stored solely on your device inside hardware-backed SecureStore.
               </li>
               <li>
-                <strong>Direct Cancellation Links:</strong> The Subscription Cancellation assistant provides direct web links to official subscription management portals (e.g., Google Play, Apple, Netflix, Spotify). Clicking these links opens your device's external web browser under the respective service's terms and privacy policies.
+                <strong>Google API Services User Data Policy (Limited Use):</strong> SubDebt Manager's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is used exclusively to provide user-initiated backup and cross-device restore functionality and is never used for advertising, profiling, or third-party sale.
+              </li>
+              <li>
+                <strong>Other Optional Cloud Providers:</strong> If you optionally configure WebDAV, Dropbox, or OneDrive, backup snapshots are transmitted directly from your device to your chosen storage provider under your own credentials.
+              </li>
+              <li>
+                <strong>Exchange Rate API (Optional):</strong> If you choose to convert currencies, the app may query public currency conversion rates. This request transmits only currency symbols (e.g. USD to INR) and contains zero personal, financial, or device identifier data.
+              </li>
+              <li>
+                <strong>Direct Cancellation Links:</strong> The Subscription Cancellation assistant provides direct web links to official subscription management portals (e.g., Google Play, Apple, Netflix, Spotify). Clicking these links opens your external web browser under the respective service's privacy policies.
               </li>
             </ul>
           </section>
@@ -249,9 +260,10 @@
               You retain absolute ownership and control over your records at all times:
             </p>
             <ul>
-              <li><strong>JSON &amp; CSV Export:</strong> You can export full backups or spreadsheets at any time via Settings &gt; Data Management. Exports use the secure Android system file provider.</li>
-              <li><strong>Complete Data Erasure:</strong> You can wipe all stored records immediately by selecting "Erase All Data" within Settings, or by clearing storage through Android Settings &gt; Apps &gt; SubDebt &gt; Clear Storage.</li>
-              <li><strong>Uninstalling the App:</strong> Because no cloud sync exists, uninstalling the application permanently deletes all local records from your device unless you previously generated an export file.</li>
+              <li><strong>Local &amp; Encrypted Vault Exports:</strong> You can export full JSON backups (optionally AES-256-GCM encrypted with your Master Password), CSV spreadsheets, and PDF reports at any time using Android's system file provider.</li>
+              <li><strong>Cloud Snapshot Removal &amp; Revocation:</strong> You can delete individual cloud snapshots or tap "Disconnect" directly inside Cloud Backup. You can also revoke SubDebt Manager's Google Drive permission anytime from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">Google Account Permissions</a> page.</li>
+              <li><strong>Complete Local Data Erasure:</strong> You can wipe all stored records immediately by selecting "Erase All Data" within Settings, or by clearing storage through Android Settings &gt; Apps &gt; SubDebt &gt; Clear Storage.</li>
+              <li><strong>Uninstalling the App:</strong> Uninstalling the application permanently removes all local records and SecureStore keys from your device. Cloud snapshots remain in your personal Google Drive / cloud storage only until you delete them.</li>
             </ul>
             <p class="subdued">
               For step-by-step instructions, please visit our <a href="data-deletion.html">Data Deletion Guide</a>.
@@ -280,7 +292,7 @@
             <div class="doc-card">
               <p><strong>Developer:</strong> Salik Naik</p>
               <p><strong>Email:</strong> <a href="mailto:zer0k7lab@gmail.com">zer0k7lab@gmail.com</a></p>
-              <p><strong>Website:</strong> <a href="https://subdebt.saliknaik.me">subdebt.saliknaik.me</a></p>
+              <p><strong>Website:</strong> <a href="https://subdebt.zer0k7lab.tech">subdebt.zer0k7lab.tech</a></p>
               <p><strong>Source Repository:</strong> <a href="https://github.com/zer0k7/SubDebt-Manager" target="_blank" rel="noreferrer">github.com/zer0k7/SubDebt-Manager</a></p>
             </div>
           </section>
